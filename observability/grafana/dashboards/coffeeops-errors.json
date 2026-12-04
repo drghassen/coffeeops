@@ -1,0 +1,469 @@
+{
+    "uid":  "coffeeops-errors",
+    "title":  "CoffeeOps - Error Monitoring \u0026 Investigation",
+    "description":  "Centralized multi-service error monitoring and investigation.",
+    "schemaVersion":  39,
+    "version":  2,
+    "editable":  false,
+    "timezone":  "browser",
+    "refresh":  "30s",
+    "tags":  [
+                 "coffeeops",
+                 "observability",
+                 "errors"
+             ],
+    "time":  {
+                 "to":  "now",
+                 "from":  "now-6h"
+             },
+    "templating":  {
+                       "list":  [
+                                    {
+                                        "query":  {
+                                                      "label":  "environment",
+                                                      "refId":  "LokiVariableQueryEditor-VariableQuery",
+                                                      "stream":  "{job=\"coffeeops\"}",
+                                                      "type":  1
+                                                  },
+                                        "hide":  0,
+                                        "options":  [
+
+                                                    ],
+                                        "datasource":  {
+                                                           "type":  "loki",
+                                                           "uid":  "coffeeops-loki"
+                                                       },
+                                        "allValue":  ".*",
+                                        "regex":  "",
+                                        "current":  {
+                                                        "selected":  true,
+                                                        "value":  "$__all",
+                                                        "text":  "All"
+                                                    },
+                                        "name":  "environment",
+                                        "type":  "query",
+                                        "includeAll":  true,
+                                        "label":  "Environment",
+                                        "multi":  true,
+                                        "refresh":  2,
+                                        "sort":  1
+                                    },
+                                    {
+                                        "query":  {
+                                                      "label":  "service_name",
+                                                      "refId":  "LokiVariableQueryEditor-VariableQuery",
+                                                      "stream":  "{job=\"coffeeops\"}",
+                                                      "type":  1
+                                                  },
+                                        "hide":  0,
+                                        "options":  [
+
+                                                    ],
+                                        "datasource":  {
+                                                           "type":  "loki",
+                                                           "uid":  "coffeeops-loki"
+                                                       },
+                                        "allValue":  ".*",
+                                        "regex":  "",
+                                        "current":  {
+                                                        "selected":  true,
+                                                        "value":  "$__all",
+                                                        "text":  "All"
+                                                    },
+                                        "name":  "service",
+                                        "type":  "query",
+                                        "includeAll":  true,
+                                        "label":  "Service",
+                                        "multi":  true,
+                                        "refresh":  2,
+                                        "sort":  1
+                                    },
+                                    {
+                                        "current":  {
+                                                        "text":  "",
+                                                        "value":  ""
+                                                    },
+                                        "name":  "request_id",
+                                        "type":  "textbox",
+                                        "label":  "Request ID",
+                                        "options":  [
+
+                                                    ],
+                                        "hide":  0,
+                                        "query":  ""
+                                    }
+                                ]
+                   },
+    "annotations":  {
+                        "list":  [
+
+                                 ]
+                    },
+    "panels":  [
+                   {
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "min":  0,
+                                                            "decimals":  0,
+                                                            "unit":  "short",
+                                                            "color":  {
+                                                                          "mode":  "thresholds"
+                                                                      },
+                                                            "thresholds":  {
+                                                                               "steps":  [
+                                                                                             {
+                                                                                                 "value":  null,
+                                                                                                 "color":  "green"
+                                                                                             },
+                                                                                             {
+                                                                                                 "value":  1,
+                                                                                                 "color":  "red"
+                                                                                             }
+                                                                                         ],
+                                                                               "mode":  "absolute"
+                                                                           }
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "id":  1,
+                       "gridPos":  {
+                                       "y":  0,
+                                       "w":  12,
+                                       "h":  5,
+                                       "x":  0
+                                   },
+                       "datasource":  {
+                                          "type":  "loki",
+                                          "uid":  "coffeeops-loki"
+                                      },
+                       "title":  "Total Errors",
+                       "targets":  [
+                                       {
+                                           "expr":  "sum(count_over_time({job=\"coffeeops\",environment=~\"${environment:regex}\",service_name=~\"${service:regex}\",level=\"ERROR\"}[$__range])) or vector(0)",
+                                           "editorMode":  "code",
+                                           "refId":  "A",
+                                           "datasource":  {
+                                                              "type":  "loki",
+                                                              "uid":  "coffeeops-loki"
+                                                          },
+                                           "queryType":  "instant",
+                                           "legendFormat":  "Errors"
+                                       }
+                                   ],
+                       "type":  "stat",
+                       "options":  {
+                                       "textMode":  "auto",
+                                       "colorMode":  "value",
+                                       "graphMode":  "none",
+                                       "orientation":  "auto",
+                                       "reduceOptions":  {
+                                                             "values":  false,
+                                                             "calcs":  [
+                                                                           "lastNotNull"
+                                                                       ],
+                                                             "fields":  ""
+                                                         }
+                                   }
+                   },
+                   {
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "min":  0,
+                                                            "decimals":  0,
+                                                            "unit":  "short",
+                                                            "color":  {
+                                                                          "mode":  "thresholds"
+                                                                      },
+                                                            "thresholds":  {
+                                                                               "steps":  [
+                                                                                             {
+                                                                                                 "value":  null,
+                                                                                                 "color":  "green"
+                                                                                             },
+                                                                                             {
+                                                                                                 "value":  1,
+                                                                                                 "color":  "orange"
+                                                                                             }
+                                                                                         ],
+                                                                               "mode":  "absolute"
+                                                                           }
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "id":  2,
+                       "gridPos":  {
+                                       "y":  0,
+                                       "w":  12,
+                                       "h":  5,
+                                       "x":  12
+                                   },
+                       "datasource":  {
+                                          "type":  "loki",
+                                          "uid":  "coffeeops-loki"
+                                      },
+                       "title":  "Affected Services",
+                       "targets":  [
+                                       {
+                                           "expr":  "count(sum by (service_name) (count_over_time({job=\"coffeeops\",environment=~\"${environment:regex}\",service_name=~\"${service:regex}\",level=\"ERROR\"}[$__range]))) or vector(0)",
+                                           "editorMode":  "code",
+                                           "refId":  "A",
+                                           "datasource":  {
+                                                              "type":  "loki",
+                                                              "uid":  "coffeeops-loki"
+                                                          },
+                                           "queryType":  "instant",
+                                           "legendFormat":  "Services"
+                                       }
+                                   ],
+                       "type":  "stat",
+                       "options":  {
+                                       "textMode":  "auto",
+                                       "colorMode":  "value",
+                                       "graphMode":  "none",
+                                       "orientation":  "auto",
+                                       "reduceOptions":  {
+                                                             "values":  false,
+                                                             "calcs":  [
+                                                                           "lastNotNull"
+                                                                       ],
+                                                             "fields":  ""
+                                                         }
+                                   }
+                   },
+                   {
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "min":  0,
+                                                            "decimals":  0,
+                                                            "unit":  "short",
+                                                            "color":  {
+                                                                          "mode":  "thresholds"
+                                                                      },
+                                                            "thresholds":  {
+                                                                               "steps":  [
+                                                                                             {
+                                                                                                 "value":  null,
+                                                                                                 "color":  "green"
+                                                                                             },
+                                                                                             {
+                                                                                                 "value":  1,
+                                                                                                 "color":  "red"
+                                                                                             }
+                                                                                         ],
+                                                                               "mode":  "absolute"
+                                                                           }
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "id":  3,
+                       "gridPos":  {
+                                       "y":  5,
+                                       "w":  12,
+                                       "h":  9,
+                                       "x":  0
+                                   },
+                       "datasource":  {
+                                          "type":  "loki",
+                                          "uid":  "coffeeops-loki"
+                                      },
+                       "title":  "Errors by Service",
+                       "targets":  [
+                                       {
+                                           "expr":  "sum by (service_name) (count_over_time({job=\"coffeeops\",environment=~\"${environment:regex}\",service_name=~\"${service:regex}\",level=\"ERROR\"}[$__range]))",
+                                           "editorMode":  "code",
+                                           "refId":  "A",
+                                           "datasource":  {
+                                                              "type":  "loki",
+                                                              "uid":  "coffeeops-loki"
+                                                          },
+                                           "queryType":  "instant",
+                                           "legendFormat":  "{{service_name}}"
+                                       }
+                                   ],
+                       "type":  "bargauge",
+                       "options":  {
+                                       "reduceOptions":  {
+                                                             "values":  true,
+                                                             "calcs":  [
+                                                                           "lastNotNull"
+                                                                       ],
+                                                             "fields":  "",
+                                                             "limit":  100
+                                                         },
+                                       "orientation":  "horizontal",
+                                       "showUnfilled":  true,
+                                       "displayMode":  "gradient"
+                                   }
+                   },
+                   {
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "min":  0,
+                                                            "decimals":  0,
+                                                            "unit":  "short",
+                                                            "color":  {
+                                                                          "mode":  "thresholds"
+                                                                      },
+                                                            "thresholds":  {
+                                                                               "steps":  [
+                                                                                             {
+                                                                                                 "value":  null,
+                                                                                                 "color":  "green"
+                                                                                             },
+                                                                                             {
+                                                                                                 "value":  1,
+                                                                                                 "color":  "red"
+                                                                                             }
+                                                                                         ],
+                                                                               "mode":  "absolute"
+                                                                           }
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "id":  4,
+                       "gridPos":  {
+                                       "y":  5,
+                                       "w":  12,
+                                       "h":  9,
+                                       "x":  12
+                                   },
+                       "datasource":  {
+                                          "type":  "loki",
+                                          "uid":  "coffeeops-loki"
+                                      },
+                       "title":  "Top Error Codes",
+                       "targets":  [
+                                       {
+                                           "expr":  "topk(10, sum by (error_code) (count_over_time({job=\"coffeeops\",environment=~\"${environment:regex}\",service_name=~\"${service:regex}\",level=\"ERROR\"} | json error_code=\"error_code\" | __error__=\"\" | error_code!=\"\" [$__range])))",
+                                           "editorMode":  "code",
+                                           "refId":  "A",
+                                           "datasource":  {
+                                                              "type":  "loki",
+                                                              "uid":  "coffeeops-loki"
+                                                          },
+                                           "queryType":  "instant",
+                                           "legendFormat":  "{{error_code}}"
+                                       }
+                                   ],
+                       "type":  "bargauge",
+                       "options":  {
+                                       "reduceOptions":  {
+                                                             "values":  true,
+                                                             "calcs":  [
+                                                                           "lastNotNull"
+                                                                       ],
+                                                             "fields":  "",
+                                                             "limit":  100
+                                                         },
+                                       "orientation":  "horizontal",
+                                       "showUnfilled":  true,
+                                       "displayMode":  "gradient"
+                                   }
+                   },
+                   {
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "min":  0,
+                                                            "decimals":  0,
+                                                            "unit":  "short"
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "id":  5,
+                       "gridPos":  {
+                                       "y":  14,
+                                       "w":  24,
+                                       "h":  9,
+                                       "x":  0
+                                   },
+                       "datasource":  {
+                                          "type":  "loki",
+                                          "uid":  "coffeeops-loki"
+                                      },
+                       "title":  "Error Timeline",
+                       "targets":  [
+                                       {
+                                           "expr":  "sum by (service_name) (count_over_time({job=\"coffeeops\",environment=~\"${environment:regex}\",service_name=~\"${service:regex}\",level=\"ERROR\"}[$__auto]))",
+                                           "editorMode":  "code",
+                                           "refId":  "A",
+                                           "datasource":  {
+                                                              "type":  "loki",
+                                                              "uid":  "coffeeops-loki"
+                                                          },
+                                           "queryType":  "range",
+                                           "legendFormat":  "{{service_name}}"
+                                       }
+                                   ],
+                       "type":  "timeseries",
+                       "options":  {
+                                       "legend":  {
+                                                      "placement":  "bottom",
+                                                      "showLegend":  true,
+                                                      "displayMode":  "list"
+                                                  },
+                                       "tooltip":  {
+                                                       "sort":  "desc",
+                                                       "mode":  "multi"
+                                                   }
+                                   }
+                   },
+                   {
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "min":  0,
+                                                            "decimals":  0,
+                                                            "unit":  "short"
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "id":  6,
+                       "gridPos":  {
+                                       "y":  23,
+                                       "w":  24,
+                                       "h":  16,
+                                       "x":  0
+                                   },
+                       "datasource":  {
+                                          "type":  "loki",
+                                          "uid":  "coffeeops-loki"
+                                      },
+                       "title":  "Error History and Investigation",
+                       "targets":  [
+                                       {
+                                           "expr":  "{job=\"coffeeops\",environment=~\"${environment:regex}\",service_name=~\"${service:regex}\",level=\"ERROR\"} |= ${request_id:doublequote}",
+                                           "editorMode":  "code",
+                                           "refId":  "A",
+                                           "datasource":  {
+                                                              "type":  "loki",
+                                                              "uid":  "coffeeops-loki"
+                                                          },
+                                           "queryType":  "range",
+                                           "legendFormat":  ""
+                                       }
+                                   ],
+                       "type":  "logs",
+                       "options":  {
+                                       "showCommonLabels":  false,
+                                       "enableLogDetails":  true,
+                                       "showLabels":  false,
+                                       "dedupStrategy":  "none",
+                                       "sortOrder":  "Descending",
+                                       "prettifyLogMessage":  true,
+                                       "wrapLogMessage":  true,
+                                       "showTime":  true
+                                   }
+                   }
+               ]
+}

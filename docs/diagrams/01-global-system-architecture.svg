@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3840" height="2160" viewBox="0 0 1920 1080"><title>Global system architecture</title><rect width="1920" height="1080" fill="#f8fafc"/>
+<defs><marker id="blue" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#376b9a"/></marker><marker id="gray" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#53667a"/></marker><marker id="red" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#b33e38"/></marker></defs>
+<text x="80" y="61" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="600" fill="#b76b16" text-anchor="start">COFFEEOPS  /  NUIT DE L’INFO 2026</text>
+<text x="1840" y="61" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="400" fill="#53667a" text-anchor="end">01 / 03</text>
+<text x="80" y="124" font-family="Inter, Arial, sans-serif" font-size="52" font-weight="600" fill="#17283b" text-anchor="start">Global system architecture</text>
+<text x="80" y="169" font-family="Inter, Arial, sans-serif" font-size="25" font-weight="400" fill="#53667a" text-anchor="start">Explorer Sentinel integration · centralized logging · incident investigation</text>
+<polyline points="80,199 1840,199" fill="none" stroke="#b8c4cf" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="80" y="249" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="600" fill="#376b9a" text-anchor="start">01  EXPLORER SENTINEL</text>
+<text x="715" y="249" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="600" fill="#376b9a" text-anchor="start">02  LOG PIPELINE</text>
+<text x="1275" y="249" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="600" fill="#376b9a" text-anchor="start">03  COFFEEOPS</text>
+<polyline points="680,225 680,963" fill="none" stroke="#b8c4cf" stroke-width="1.3" stroke-linejoin="round"/>
+<polyline points="1240,225 1240,963" fill="none" stroke="#b8c4cf" stroke-width="1.3" stroke-linejoin="round"/>
+<rect x="90" y="310" width="240" height="120" rx="8" fill="#ffffff" stroke="#b8c4cf" stroke-width="1.6"/>
+<text x="113" y="349" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="600" fill="#17283b" text-anchor="start">React PWA</text>
+<text x="113" y="383" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="400" fill="#53667a" text-anchor="start">Runtime errors</text>
+<text x="113" y="411" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="400" fill="#53667a" text-anchor="start">API error reports</text>
+<rect x="405" y="310" width="230" height="120" rx="8" fill="#ffffff" stroke="#b8c4cf" stroke-width="1.6"/>
+<text x="428" y="349" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="600" fill="#17283b" text-anchor="start">FastAPI</text>
+<text x="428" y="383" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="400" fill="#53667a" text-anchor="start">HTTP middleware</text>
+<text x="428" y="411" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="400" fill="#53667a" text-anchor="start">Event writer</text>
+<rect x="90" y="555" width="240" height="115" rx="8" fill="#ffffff" stroke="#b8c4cf" stroke-width="1.6"/>
+<text x="113" y="594" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="600" fill="#17283b" text-anchor="start">PostgreSQL</text>
+<text x="113" y="628" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="400" fill="#53667a" text-anchor="start">Application data</text>
+<rect x="405" y="555" width="230" height="115" rx="8" fill="#ffffff" stroke="#b8c4cf" stroke-width="1.6"/>
+<text x="428" y="594" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="600" fill="#17283b" text-anchor="start">Mosquitto</text>
+<text x="428" y="628" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="400" fill="#53667a" text-anchor="start">MQTT broker</text>
+<rect x="405" y="777" width="230" height="115" rx="8" fill="#ffffff" stroke="#b8c4cf" stroke-width="1.6"/>
+<text x="428" y="816" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="600" fill="#17283b" text-anchor="start">Node-RED</text>
+<text x="428" y="850" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="400" fill="#53667a" text-anchor="start">IoT simulator</text>
+<polyline points="330,370 405,370" fill="none" stroke="#376b9a" stroke-width="2" stroke-linejoin="round" marker-end="url(#blue)" marker-start="url(#blue)"/>
+<text x="367" y="352" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="400" fill="#53667a" text-anchor="middle">HTTP</text>
+<text x="367" y="400" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="400" fill="#53667a" text-anchor="middle">WS</text>
+<polyline points="490,430 490,480 210,480 210,555" fill="none" stroke="#53667a" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#gray)" marker-start="url(#gray)"/>
+<text x="330" y="469" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="400" fill="#53667a" text-anchor="middle">SQL</text>
+<polyline points="565,430 565,555" fill="none" stroke="#53667a" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#gray)" marker-start="url(#gray)"/>
+<text x="575" y="502" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="400" fill="#53667a" text-anchor="start">MQTT</text>
+<polyline points="520,670 520,777" fill="none" stroke="#53667a" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#gray)" marker-start="url(#gray)"/>
+<text x="535" y="729" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="400" fill="#53667a" text-anchor="start">MQTT</text>
+<text x="90" y="930" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="400" fill="#53667a" text-anchor="start">Dependency errors observed by FastAPI.</text>
+<rect x="742" y="310" width="452" height="120" rx="8" fill="#ffffff" stroke="#b8c4cf" stroke-width="1.6"/>
+<text x="765" y="349" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="600" fill="#17283b" text-anchor="start">Shared JSONL</text>
+<text x="765" y="383" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="400" fill="#53667a" text-anchor="start">UTC time · service · error code</text>
+<text x="765" y="411" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="400" fill="#53667a" text-anchor="start">Diagnostic message · optional request ID</text>
+<rect x="742" y="495" width="452" height="115" rx="8" fill="#ffffff" stroke="#b8c4cf" stroke-width="1.6"/>
+<text x="765" y="534" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="600" fill="#17283b" text-anchor="start">Grafana Alloy</text>
+<text x="765" y="568" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="400" fill="#53667a" text-anchor="start">Read-only collection · parsing · labels</text>
+<rect x="742" y="675" width="452" height="115" rx="8" fill="#ffffff" stroke="#b8c4cf" stroke-width="1.6"/>
+<text x="765" y="714" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="600" fill="#17283b" text-anchor="start">Grafana Loki</text>
+<text x="765" y="748" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="400" fill="#53667a" text-anchor="start">Historical logs · 7-day retention configured</text>
+<rect x="742" y="855" width="452" height="105" rx="8" fill="#ffffff" stroke="#b8c4cf" stroke-width="1.6"/>
+<text x="765" y="894" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="600" fill="#17283b" text-anchor="start">Grafana</text>
+<text x="765" y="928" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="400" fill="#53667a" text-anchor="start">Dashboards · LogQL investigation</text>
+<polyline points="635,370 742,370" fill="none" stroke="#376b9a" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#blue)"/>
+<text x="689" y="350" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="400" fill="#53667a" text-anchor="middle">Write</text>
+<polyline points="968,430 968,495" fill="none" stroke="#376b9a" stroke-width="2" stroke-linejoin="round" marker-end="url(#blue)"/>
+<text x="981" y="468" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="400" fill="#53667a" text-anchor="start">Read</text>
+<polyline points="968,610 968,675" fill="none" stroke="#376b9a" stroke-width="2" stroke-linejoin="round" marker-end="url(#blue)"/>
+<text x="981" y="648" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="400" fill="#53667a" text-anchor="start">Push</text>
+<polyline points="968,855 968,790" fill="none" stroke="#53667a" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#gray)" stroke-dasharray="7 6"/>
+<text x="981" y="829" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="400" fill="#53667a" text-anchor="start">Query</text>
+<rect x="1300" y="310" width="510" height="120" rx="8" fill="#ffffff" stroke="#b8c4cf" stroke-width="1.6"/>
+<text x="1323" y="349" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="600" fill="#17283b" text-anchor="start">React / Nginx</text>
+<text x="1323" y="383" font-family="Inter, Arial, sans-serif" font-size="21" font-weight="400" fill="#53667a" text-anchor="start">Operator console · bearer token</text>
+<rect x="1300" y="675" width="510" height="115" rx="8" fill="#ffffff" stroke="#b8c4cf" stroke-width="1.6"/>
+<text x="1323" y="714" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="600" fill="#17283b" text-anchor="start">CoffeeOps FastAPI</text>
+<text x="1323" y="748" font-family="Inter, Arial, sans-serif" font-size="21" font-weight="400" fill="#53667a" text-anchor="start">Correlation · RCA · triage · runbooks</text>
+<rect x="1300" y="855" width="510" height="105" rx="8" fill="#ffffff" stroke="#b8c4cf" stroke-width="1.6"/>
+<text x="1323" y="894" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="600" fill="#17283b" text-anchor="start">SQLite</text>
+<text x="1323" y="928" font-family="Inter, Arial, sans-serif" font-size="21" font-weight="400" fill="#53667a" text-anchor="start">Persistent incident snapshots and status</text>
+<polyline points="1555,430 1555,675" fill="none" stroke="#376b9a" stroke-width="2" stroke-linejoin="round" marker-end="url(#blue)" marker-start="url(#blue)"/>
+<text x="1572" y="506" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="400" fill="#53667a" text-anchor="start">Bearer API</text>
+<text x="1572" y="536" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="400" fill="#53667a" text-anchor="start">On-demand analysis</text>
+<polyline points="1300,732 1194,732" fill="none" stroke="#53667a" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#gray)" stroke-dasharray="7 6"/>
+<text x="1247" y="712" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="400" fill="#53667a" text-anchor="middle">LogQL</text>
+<polyline points="1555,790 1555,855" fill="none" stroke="#53667a" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#gray)" marker-start="url(#gray)"/>
+<text x="1570" y="827" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="400" fill="#53667a" text-anchor="start">I/O</text>
+<polyline points="80,1002 1840,1002" fill="none" stroke="#b8c4cf" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="80" y="1040" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="400" fill="#53667a" text-anchor="start">Local Docker Compose deployment  ·  Loopback-only published ports  ·  Solid: application / ingestion  ·  Dashed: historical query</text>
+</svg>

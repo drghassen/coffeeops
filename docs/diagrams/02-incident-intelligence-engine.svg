@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3840" height="2160" viewBox="0 0 1920 1080"><title>Incident intelligence engine</title><rect width="1920" height="1080" fill="#f8fafc"/>
+<defs><marker id="blue" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#376b9a"/></marker><marker id="gray" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#53667a"/></marker><marker id="red" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#b33e38"/></marker></defs>
+<text x="80" y="61" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="600" fill="#b76b16" text-anchor="start">COFFEEOPS  /  NUIT DE L’INFO 2026</text>
+<text x="1840" y="61" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="400" fill="#53667a" text-anchor="end">02 / 03</text>
+<text x="80" y="124" font-family="Inter, Arial, sans-serif" font-size="52" font-weight="600" fill="#17283b" text-anchor="start">Incident intelligence engine</text>
+<text x="80" y="169" font-family="Inter, Arial, sans-serif" font-size="25" font-weight="400" fill="#53667a" text-anchor="start">On-demand analysis · deterministic rules · persistent incident snapshots</text>
+<polyline points="80,199 1840,199" fill="none" stroke="#b8c4cf" stroke-width="1.5" stroke-linejoin="round"/>
+<rect x="80" y="290" width="395" height="181" rx="8" fill="#ffffff" stroke="#b8c4cf" stroke-width="1.6"/>
+<text x="102" y="322" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="600" fill="#376b9a" text-anchor="start">01</text>
+<text x="102" y="365" font-family="Inter, Arial, sans-serif" font-size="29" font-weight="600" fill="#17283b" text-anchor="start">Historical query</text>
+<text x="102" y="402" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="400" fill="#53667a" text-anchor="start">Loki ERROR / FATAL</text>
+<text x="102" y="429" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="400" fill="#53667a" text-anchor="start">UTC range ≤ 7 days · 1,000 max</text>
+<rect x="535" y="290" width="395" height="181" rx="8" fill="#ffffff" stroke="#b8c4cf" stroke-width="1.6"/>
+<text x="557" y="322" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="600" fill="#376b9a" text-anchor="start">02</text>
+<text x="557" y="365" font-family="Inter, Arial, sans-serif" font-size="29" font-weight="600" fill="#17283b" text-anchor="start">Strict validation</text>
+<text x="557" y="402" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="400" fill="#53667a" text-anchor="start">Event schema and label consistency</text>
+<text x="557" y="429" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="400" fill="#53667a" text-anchor="start">Reject malformed or partial batches</text>
+<rect x="990" y="290" width="395" height="181" rx="8" fill="#ffffff" stroke="#b8c4cf" stroke-width="1.6"/>
+<text x="1012" y="322" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="600" fill="#376b9a" text-anchor="start">03</text>
+<text x="1012" y="365" font-family="Inter, Arial, sans-serif" font-size="29" font-weight="600" fill="#17283b" text-anchor="start">Fingerprinting</text>
+<text x="1012" y="402" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="400" fill="#53667a" text-anchor="start">Stable error signature</text>
+<text x="1012" y="429" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="400" fill="#53667a" text-anchor="start">Env · service · event · code · scope</text>
+<rect x="1445" y="290" width="395" height="181" rx="8" fill="#ffffff" stroke="#b8c4cf" stroke-width="1.6"/>
+<text x="1467" y="322" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="600" fill="#376b9a" text-anchor="start">04</text>
+<text x="1467" y="365" font-family="Inter, Arial, sans-serif" font-size="29" font-weight="600" fill="#17283b" text-anchor="start">Correlation</text>
+<text x="1467" y="402" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="400" fill="#53667a" text-anchor="start">Same env, scope and request ID</text>
+<text x="1467" y="429" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="400" fill="#53667a" text-anchor="start">≤ 5 min · no ID: standalone</text>
+<rect x="1445" y="600" width="395" height="181" rx="8" fill="#ffffff" stroke="#b8c4cf" stroke-width="1.6"/>
+<text x="1467" y="632" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="600" fill="#376b9a" text-anchor="start">05</text>
+<text x="1467" y="675" font-family="Inter, Arial, sans-serif" font-size="29" font-weight="600" fill="#17283b" text-anchor="start">RCA hypothesis</text>
+<text x="1467" y="712" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="400" fill="#53667a" text-anchor="start">Rule-based suspected component</text>
+<text x="1467" y="739" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="400" fill="#53667a" text-anchor="start">Confidence · evidence · symptoms</text>
+<rect x="990" y="600" width="395" height="181" rx="8" fill="#ffffff" stroke="#b8c4cf" stroke-width="1.6"/>
+<text x="1012" y="632" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="600" fill="#376b9a" text-anchor="start">06</text>
+<text x="1012" y="675" font-family="Inter, Arial, sans-serif" font-size="29" font-weight="600" fill="#17283b" text-anchor="start">Severity &amp; triage</text>
+<text x="1012" y="712" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="400" fill="#53667a" text-anchor="start">CRITICAL / HIGH / MEDIUM / LOW</text>
+<text x="1012" y="739" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="400" fill="#53667a" text-anchor="start">Evidence and impact signals</text>
+<rect x="535" y="600" width="395" height="181" rx="8" fill="#ffffff" stroke="#b8c4cf" stroke-width="1.6"/>
+<text x="557" y="632" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="600" fill="#376b9a" text-anchor="start">07</text>
+<text x="557" y="675" font-family="Inter, Arial, sans-serif" font-size="29" font-weight="600" fill="#17283b" text-anchor="start">Runbook selection</text>
+<text x="557" y="712" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="400" fill="#53667a" text-anchor="start">Investigation · remediation</text>
+<text x="557" y="739" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="400" fill="#53667a" text-anchor="start">Recovery verification</text>
+<rect x="80" y="600" width="395" height="181" rx="8" fill="#ffffff" stroke="#b8c4cf" stroke-width="1.6"/>
+<text x="102" y="632" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="600" fill="#376b9a" text-anchor="start">08</text>
+<text x="102" y="675" font-family="Inter, Arial, sans-serif" font-size="29" font-weight="600" fill="#17283b" text-anchor="start">Persistence</text>
+<text x="102" y="712" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="400" fill="#53667a" text-anchor="start">SQLite snapshot · idempotent replay</text>
+<text x="102" y="739" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="400" fill="#53667a" text-anchor="start">Preserves existing incident status</text>
+<polyline points="475,380 535,380" fill="none" stroke="#376b9a" stroke-width="2" stroke-linejoin="round" marker-end="url(#blue)"/>
+<polyline points="930,380 990,380" fill="none" stroke="#376b9a" stroke-width="2" stroke-linejoin="round" marker-end="url(#blue)"/>
+<polyline points="1385,380 1445,380" fill="none" stroke="#376b9a" stroke-width="2" stroke-linejoin="round" marker-end="url(#blue)"/>
+<polyline points="1642.5,471 1642.5,600" fill="none" stroke="#376b9a" stroke-width="2" stroke-linejoin="round" marker-end="url(#blue)"/>
+<polyline points="1445,690 1385,690" fill="none" stroke="#376b9a" stroke-width="2" stroke-linejoin="round" marker-end="url(#blue)"/>
+<polyline points="990,690 930,690" fill="none" stroke="#376b9a" stroke-width="2" stroke-linejoin="round" marker-end="url(#blue)"/>
+<polyline points="535,690 475,690" fill="none" stroke="#376b9a" stroke-width="2" stroke-linejoin="round" marker-end="url(#blue)"/>
+<text x="80" y="256" font-family="Inter, Arial, sans-serif" font-size="21" font-weight="600" fill="#376b9a" text-anchor="start">INPUT &amp; CORRELATION</text>
+<text x="80" y="567" font-family="Inter, Arial, sans-serif" font-size="21" font-weight="600" fill="#376b9a" text-anchor="start">DIAGNOSIS &amp; OPERATIONS</text>
+<rect x="535" y="491" width="865" height="58" rx="6" fill="#fff8f1" stroke="#dbbfa0" stroke-width="1.3"/>
+<text x="555" y="527" font-family="Inter, Arial, sans-serif" font-size="21" font-weight="500" fill="#b76b16" text-anchor="start">Quality gate: rejected events or batch limit reached → no incident refresh</text>
+<polyline points="732.5,471 732.5,491" fill="none" stroke="#b76b16" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="80" y="853" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="600" fill="#17283b" text-anchor="start">Incident lifecycle</text>
+<rect x="80" y="875" width="300" height="65" rx="6" fill="#ffffff" stroke="#b8c4cf" stroke-width="1.6"/>
+<text x="230" y="916" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="600" fill="#b33e38" text-anchor="middle">OPEN</text>
+<rect x="425" y="875" width="300" height="65" rx="6" fill="#ffffff" stroke="#b8c4cf" stroke-width="1.6"/>
+<text x="575" y="916" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="600" fill="#b76b16" text-anchor="middle">ACKNOWLEDGED</text>
+<rect x="770" y="875" width="300" height="65" rx="6" fill="#ffffff" stroke="#b8c4cf" stroke-width="1.6"/>
+<text x="920" y="916" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="600" fill="#237653" text-anchor="middle">RESOLVED</text>
+<polyline points="380,907 425,907" fill="none" stroke="#53667a" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#gray)"/>
+<polyline points="725,907 770,907" fill="none" stroke="#53667a" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#gray)"/>
+<text x="1125" y="893" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="600" fill="#17283b" text-anchor="start">Operator-controlled transitions</text>
+<text x="1125" y="927" font-family="Inter, Arial, sans-serif" font-size="21" font-weight="400" fill="#53667a" text-anchor="start">Verification required; no automatic remediation.</text>
+<polyline points="80,1002 1840,1002" fill="none" stroke="#b8c4cf" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="80" y="1040" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="400" fill="#53667a" text-anchor="start">RCA is a suspected cause, not causal proof. Fingerprint is an error signature, not incident identity.</text>
+</svg>

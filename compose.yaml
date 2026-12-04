@@ -1,0 +1,49 @@
+name: coffeeops
+
+services:
+  loki:
+    image: grafana/loki:3.7.11
+
+    command:
+      - -config.file=/etc/loki/loki-config.yaml
+
+    restart: unless-stopped
+
+    ports:
+      - "127.0.0.1:${LOKI_PORT:-3100}:3100"
+
+    volumes:
+      - type: bind
+        source: ./observability/loki/loki-config.yaml
+        target: /etc/loki/loki-config.yaml
+        read_only: true
+        bind:
+          create_host_path: false
+
+      - type: volume
+        source: loki_data
+        target: /loki
+
+    networks:
+      - observability
+
+    security_opt:
+      - no-new-privileges:true
+
+    cap_drop:
+      - ALL
+
+    stop_grace_period: 60s
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  loki_data:
+
+networks:
+  observability:
+    driver: bridge

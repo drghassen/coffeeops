@@ -1,0 +1,20 @@
+﻿{
+    "test_date":  "2026-12-04",
+    "loki_version":  "3.7.11",
+    "alloy_version":  "1.22.0",
+    "request_id":  "ba6f7d96-dee7-43c2-905d-01d639ef6807",
+    "resilience_id":  "49195e3f-f805-4681-8122-01c6552ca101",
+    "expected_events":  3,
+    "received_events":  3,
+    "correlated_services":  3,
+    "ingestion_ms":  4164,
+    "historical_events":  3,
+    "recovered_events":  1,
+    "previous_offset":  924,
+    "final_offset":  1239,
+    "old_alloy_id":  "34a678d3eea8b2675956fc83a687ebf1205e86b8f7cd30b84fcf5a40839e7306",
+    "new_alloy_id":  "a4e23322c218fca7b33a51f3523661d3c4003f9c237a68ab62faee89f8c8e8cc",
+    "loki_unchanged":  true,
+    "synthetic":  true,
+    "status":  "PASS"
+}

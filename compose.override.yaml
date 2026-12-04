@@ -1,0 +1,58 @@
+services:
+  alloy:
+    image: grafana/alloy:v1.22.0
+    user: "473:473"
+
+    command:
+      - run
+      - --server.http.listen-addr=0.0.0.0:12345
+      - --storage.path=/var/lib/alloy/data
+      - --disable-reporting
+      - /etc/alloy/config.alloy
+
+    restart: unless-stopped
+
+    depends_on:
+      - loki
+
+    ports:
+      - "127.0.0.1:${ALLOY_PORT:-12345}:12345"
+
+    volumes:
+      - type: bind
+        source: ./observability/alloy/config.alloy
+        target: /etc/alloy/config.alloy
+        read_only: true
+        bind:
+          create_host_path: false
+
+      - type: bind
+        source: ./data/logs
+        target: /var/log/coffeeops
+        read_only: true
+        bind:
+          create_host_path: false
+
+      - type: volume
+        source: alloy_data
+        target: /var/lib/alloy/data
+
+    networks:
+      - observability
+
+    security_opt:
+      - no-new-privileges:true
+
+    cap_drop:
+      - ALL
+
+    stop_grace_period: 30s
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  alloy_data:

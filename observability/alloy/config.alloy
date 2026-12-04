@@ -1,0 +1,60 @@
+logging {
+  level  = "info"
+  format = "json"
+}
+
+loki.source.file "application_logs" {
+  targets = [
+    {
+      __path__ = "/var/log/coffeeops/*.jsonl",
+      job      = "coffeeops",
+    },
+  ]
+
+  forward_to = [loki.process.application_logs.receiver]
+
+  tail_from_end = false
+
+  file_match {
+    enabled     = true
+    sync_period = "5s"
+  }
+}
+
+loki.process "application_logs" {
+  forward_to = [loki.write.local.receiver]
+
+  stage.json {
+    expressions = {
+      timestamp    = "timestamp",
+      service_name = "service",
+      environment  = "environment",
+      level        = "level",
+    }
+  }
+
+  stage.timestamp {
+    source            = "timestamp"
+    format            = "RFC3339Nano"
+    action_on_failure = "skip"
+  }
+
+  stage.labels {
+    values = {
+      service_name = "",
+      environment  = "",
+      level        = "",
+    }
+  }
+
+  stage.label_drop {
+    values = ["filename"]
+  }
+}
+
+loki.write "local" {
+  endpoint {
+    url        = "http://loki:3100/loki/api/v1/push"
+    batch_wait = "1s"
+  }
+}

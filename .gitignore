@@ -1,0 +1,49 @@
+# =========================
+# Secrets
+# =========================
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# =========================
+# Python
+# =========================
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# =========================
+# Node.js
+# =========================
+node_modules/
+dist/
+.vite/
+coverage/
+
+# =========================
+# Runtime data
+# =========================
+*.log
+*.sqlite3
+*.db
+data/
+
+# =========================
+# IDE
+# =========================
+.vscode/
+.idea/
+
+# =========================
+# Operating system
+# =========================
+.DS_Store
+Thumbs.db
+Desktop.ini

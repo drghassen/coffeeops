@@ -1,0 +1,1 @@
+"""CoffeeOps application services."""

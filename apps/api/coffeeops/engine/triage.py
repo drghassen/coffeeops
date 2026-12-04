@@ -83,6 +83,45 @@ RUNBOOKS = {
             "Verify that no new runtime errors are generated.",
         ),
     ),
+    "MQTT_CONNECTIVITY": Runbook(
+        runbook_id="RB-005",
+        title="MQTT Connectivity Investigation",
+        investigation=(
+            "Check Mosquitto broker availability.",
+            "Verify DNS resolution and TCP connectivity to the broker.",
+            "Inspect MQTT connection and subscription status.",
+            "Review broker and application logs.",
+        ),
+        remediation=(
+            "Restore broker availability using approved procedures.",
+            "Correct the verified network or client configuration issue.",
+            "Confirm that MQTT clients reconnect successfully.",
+        ),
+        verification=(
+            "Verify MQTT connectivity through the application health endpoint.",
+            "Submit a valid scenario command.",
+            "Confirm that fresh telemetry reaches the application.",
+        ),
+    ),
+    "TELEMETRY_VALIDATION": Runbook(
+        runbook_id="RB-006",
+        title="IoT Telemetry Validation Investigation",
+        investigation=(
+            "Inspect the simulator telemetry schema.",
+            "Check required fields, data types and accepted ranges.",
+            "Verify compatibility between producer and consumer.",
+        ),
+        remediation=(
+            "Correct the verified telemetry producer or schema mismatch.",
+            "Keep invalid telemetry rejected.",
+            "Test schema compatibility before deployment.",
+        ),
+        verification=(
+            "Submit valid telemetry and verify acceptance.",
+            "Confirm invalid telemetry remains rejected.",
+            "Verify that normal telemetry processing continues.",
+        ),
+    ),
     "AMBIGUOUS": Runbook(
         runbook_id="RB-004",
         title="Multiple Candidate Causes Investigation",
@@ -135,6 +174,10 @@ def classify_severity(
         item.event.error_code
         in {
             "DB_CONNECTION_FAILED",
+            "MQTT_DISCONNECTED",
+            "MQTT_CONNECTION_FAILED",
+            "MQTT_PUBLISH_FAILED",
+            "MQTT_SUBSCRIPTION_FAILED",
             "HTTP_500",
             "HTTP_503",
         }

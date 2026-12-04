@@ -47,6 +47,40 @@ RULES = {
 }
 
 
+MQTT_RULE = (
+    "MQTT_CONNECTIVITY",
+    "MQTT Connectivity Failure",
+    "An explicit MQTT communication failure was reported.",
+    "Check broker availability, DNS, network connectivity and MQTT client configuration.",
+)
+
+RULES.update(
+    dict.fromkeys(
+        (
+            "MQTT_DISCONNECTED",
+            "MQTT_CONNECTION_FAILED",
+            "MQTT_PUBLISH_FAILED",
+            "MQTT_SUBSCRIPTION_FAILED",
+        ),
+        MQTT_RULE,
+    )
+)
+
+RULES["TELEMETRY_VALIDATION_FAILED"] = (
+    "TELEMETRY_VALIDATION",
+    "Telemetry Validation Failure",
+    "The application rejected telemetry that does not satisfy its schema.",
+    "Inspect simulator output and verify telemetry field types and accepted ranges.",
+)
+
+
+def candidate_component(item: LokiEvent) -> str:
+    if item.event.error_code == "TELEMETRY_VALIDATION_FAILED":
+        return item.event.service
+
+    return item.event.dependency or item.event.service
+
+
 def diagnose(group: CorrelationGroup) -> Diagnostic:
     """Generate an explainable, evidence-based diagnostic."""
 
@@ -69,8 +103,8 @@ def diagnose(group: CorrelationGroup) -> Diagnostic:
 
     identities = {
         (
-            item.event.error_code,
-            item.event.dependency or item.event.service,
+            RULES[item.event.error_code][0],
+            candidate_component(item),
         )
         for item in candidates
     }
@@ -95,7 +129,7 @@ def diagnose(group: CorrelationGroup) -> Diagnostic:
 
     rule_id, title, explanation, next_action = RULES[code]
 
-    component = primary.event.dependency or primary.event.service
+    component = candidate_component(primary)
 
     symptoms = tuple(
         item

@@ -11,6 +11,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from coffeeops.api.dashboard import router as dashboard_router
 from coffeeops.api.errors import validation_error
 from coffeeops.api.incidents import router as incidents_router
+from coffeeops.api.logs import router as logs_router
 from coffeeops.api.security import require_operator
 from coffeeops.config import Settings
 from coffeeops.repositories.incidents import IncidentRepository
@@ -115,6 +116,12 @@ def create_app(
     )
     app.include_router(
         dashboard_router,
+        dependencies=[Depends(require_operator)],
+        responses={401: {"description": "Unauthorized"}},
+    )
+
+    app.include_router(
+        logs_router,
         dependencies=[Depends(require_operator)],
         responses={401: {"description": "Unauthorized"}},
     )

@@ -1,0 +1,74 @@
+services:
+  api:
+    image: coffeeops-api:0.1.0
+
+    build:
+      context: ./apps/api
+      dockerfile: Dockerfile
+
+    user: "10001:10001"
+
+    init: true
+
+    restart: unless-stopped
+
+    read_only: true
+
+    cap_drop:
+      - ALL
+
+    security_opt:
+      - no-new-privileges:true
+
+    environment:
+      COFFEEOPS_DB_PATH: /var/lib/coffeeops/incidents.db
+      COFFEEOPS_LOKI_URL: http://loki:3100
+
+    secrets:
+      - COFFEEOPS_API_TOKEN
+
+    ports:
+      - "127.0.0.1:${COFFEEOPS_API_PORT:-8001}:8001"
+
+    networks:
+      - observability
+
+    depends_on:
+      loki:
+        condition: service_started
+
+    volumes:
+      - api_data:/var/lib/coffeeops
+
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=16m
+
+    mem_limit: 512m
+
+    pids_limit: 128
+
+    stop_grace_period: 30s
+
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/health', timeout=3).close()"
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  api_data:
+
+secrets:
+  COFFEEOPS_API_TOKEN:
+    file: "${COFFEEOPS_TOKEN_FILE:?Set COFFEEOPS_TOKEN_FILE}"

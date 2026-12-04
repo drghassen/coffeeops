@@ -245,6 +245,95 @@ class IncidentRepository:
 
         return tuple(self._record(row) for row in rows)
 
+    def summarize(
+        self,
+        environment: str | None = None,
+        synthetic: bool | None = None,
+    ) -> dict[str, int]:
+        """Aggregate persisted incident snapshots."""
+
+        with closing(self._connect()) as conn:
+            row = conn.execute(
+                """
+                WITH filtered AS (
+                    SELECT status, snapshot_json
+                    FROM incidents
+                    WHERE (
+                        ? IS NULL
+                        OR json_extract(
+                            snapshot_json, '$.environment'
+                        ) = ?
+                    )
+                    AND (
+                        ? IS NULL
+                        OR json_extract(
+                            snapshot_json, '$.synthetic'
+                        ) = ?
+                    )
+                )
+                SELECT
+                    COUNT(*) AS total_incidents,
+
+                    COUNT(CASE WHEN status = 'OPEN'
+                        THEN 1 END) AS open_incidents,
+
+                    COUNT(CASE WHEN status = 'ACKNOWLEDGED'
+                        THEN 1 END) AS acknowledged_incidents,
+
+                    COUNT(CASE WHEN status = 'RESOLVED'
+                        THEN 1 END) AS resolved_incidents,
+
+                    COUNT(CASE WHEN json_extract(
+                        snapshot_json, '$.severity'
+                    ) = 'CRITICAL'
+                        THEN 1 END) AS critical_incidents,
+
+                    COUNT(CASE WHEN json_extract(
+                        snapshot_json, '$.severity'
+                    ) = 'HIGH'
+                        THEN 1 END) AS high_incidents,
+
+                    COUNT(CASE WHEN json_extract(
+                        snapshot_json, '$.severity'
+                    ) = 'MEDIUM'
+                        THEN 1 END) AS medium_incidents,
+
+                    COUNT(CASE WHEN json_extract(
+                        snapshot_json, '$.severity'
+                    ) = 'LOW'
+                        THEN 1 END) AS low_incidents,
+
+                    COUNT(CASE WHEN json_array_length(
+                        snapshot_json, '$.services'
+                    ) > 1
+                        THEN 1 END) AS multiservice_incidents,
+
+                    (
+                        SELECT COUNT(DISTINCT json_extract(
+                            e.value, '$.event_id'
+                        ))
+                        FROM filtered AS f,
+                        json_each(f.snapshot_json, '$.events') AS e
+                    ) AS unique_events,
+
+                    (
+                        SELECT COUNT(DISTINCT s.value)
+                        FROM filtered AS f,
+                        json_each(f.snapshot_json, '$.services') AS s
+                    ) AS affected_services
+
+                FROM filtered
+                """,
+                (
+                    environment,
+                    environment,
+                    synthetic,
+                    synthetic,
+                ),
+            ).fetchone()
+
+        return dict(row)
+
     def set_status(
         self,
         incident_id: str,

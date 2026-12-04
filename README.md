@@ -6,6 +6,35 @@ Challenge: [Un café, deux sucres, trois erreurs dans les logs](https://www.nuit
 
 CoffeeOps turns application errors into searchable historical logs, correlated incident snapshots and actionable diagnostic guidance. It is integrated with Explorer Sentinel, an IoT-enabled expedition monitoring application developed for the main challenge. CoffeeOps monitors technical failures rather than expedition safety alerts.
 
+## Live demo
+
+The jury deployment is available over public HTTPS on a single AWS EC2 instance in `eu-west-1`:
+
+| Interface | Public URL | Access |
+|---|---|---|
+| CoffeeOps | [https://108.130.15.69/](https://108.130.15.69/) | Operator token required |
+| Grafana | [https://108.130.15.69/grafana/](https://108.130.15.69/grafana/) | Grafana administrator credentials required |
+| Explorer Sentinel | [https://108.130.15.69:8443/](https://108.130.15.69:8443/) | HTTP Basic Authentication required |
+
+**Jury authentication:** [open the public demonstration credentials and step-by-step login instructions](docs/LOGIN.md). These temporary application credentials are intentionally public for jury evaluation. Local and AWS credentials are independent and must be rotated after the evaluation.
+
+The public HTTPS endpoints and the CoffeeOps, Grafana administrator and Sentinel authentication boundaries were successfully tested from an external Windows workstation with TLS certificate verification enabled. An exhaustive interactive browser walkthrough was not run during the final release pass.
+
+The deployment uses an AWS Security Group and HTTPS reverse-proxy boundary; internal application ports remain non-public. It is a single-instance challenge demonstration, not a highly available production service. See [AWS deployment](docs/AWS_DEPLOYMENT.md) and [access instructions](docs/LOGIN.md).
+
+## Jury resources
+
+- [Challenge compliance matrix](docs/CHALLENGE-COMPLIANCE.md)
+- [AWS deployment](docs/AWS_DEPLOYMENT.md)
+- [Demo access and credentials](docs/LOGIN.md)
+- [Explorer Sentinel integration and source-line inventory](integrations/explorer-sentinel/README.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [Installation and local configuration](#quick-start-windows)
+- [Demo guide](docs/DEMO.md)
+- [Testing](docs/TESTING.md)
+- [Security](docs/SECURITY.md)
+- [Visual evidence](docs/evidence/screenshots/README.md)
+
 ## What it delivers
 
 - Structured UTC error events with service, error code, diagnostic message, environment and optional request ID.
@@ -17,24 +46,9 @@ CoffeeOps turns application errors into searchable historical logs, correlated i
 
 ## Architecture
 
-```mermaid
-flowchart TD
-    subgraph S[Explorer Sentinel]
-        F[React PWA] -->|HTTP + request ID / client error report| B[FastAPI]
-        B <-->|SQL| P[(PostgreSQL)]
-        B <-->|MQTT| M[Mosquitto]
-        N[Node-RED simulator] <-->|MQTT| M
-    end
-    B -->|Structured error events| J[(Shared JSONL file)]
-    J -->|Read-only collection| A[Grafana Alloy]
-    A --> L[(Grafana Loki)]
-    G[Grafana] -->|LogQL| L
-    subgraph C[CoffeeOps]
-        W[React / Nginx console] -->|Bearer API| E[FastAPI + incident engine]
-        E -->|Historical queries| L
-        E <--> D[(SQLite incident snapshots)]
-    end
-```
+![Global CoffeeOps and Explorer Sentinel system architecture.](docs/diagrams/01-global-system-architecture.png)
+
+*Figure 1 — Application instrumentation, shared JSONL collection, Loki storage and CoffeeOps incident analysis. [Open the editable SVG](docs/diagrams/01-global-system-architecture.svg).*
 
 See [architecture details](docs/ARCHITECTURE.md). Database and MQTT failures are observed by the instrumented application; native PostgreSQL, Mosquitto and Node-RED log streams are not collected by this integration.
 
@@ -102,13 +116,23 @@ The strongest integration proof is a real MQTT outage: `MQTT_DISCONNECTED` → `
 
 See [recorded evidence](docs/evidence/sentinel-validation.md), [test procedures](docs/TESTING.md) and [demo guide](docs/DEMO.md). Snapshots are not necessarily distinct underlying outages.
 
+## Recorded visual evidence
+
+![CoffeeOps operations overview at the initial real-event checkpoint.](docs/evidence/screenshots/09-coffeeops-overview.png)
+
+*Figure 2 — Initial checkpoint: 19 real events, 15 incident snapshots, two producing services and one multi-service incident.*
+
+![CoffeeOps diagnosis of the correlated MQTT incident.](docs/evidence/screenshots/10-coffeeops-incident-rca.png)
+
+*Figure 3 — Three correlated events across two services; MQTT_CONNECTIVITY, HIGH severity and MEDIUM confidence. The displayed 14.768 ms is the event span, not MTTR or detection latency.*
+
 ## Technology stack
 
 Python 3.12, FastAPI, Pydantic, SQLite, uv, React, TypeScript, Vite, Tailwind CSS, Nginx, Grafana Alloy, Grafana Loki, Grafana, Docker Compose, pytest, Ruff and Oxlint. Sentinel uses React, FastAPI, PostgreSQL, Mosquitto and Node-RED.
 
 ## Security and limitations
 
-All published ports in the validated environment bind to loopback. All five CoffeeOps containers run as non-root, drop Linux capabilities and use `no-new-privileges`; API and web containers additionally have read-only root filesystems. This is a local demonstration configuration, not an internet-ready production deployment. See [security and limitations](docs/SECURITY.md).
+Application container ports bind to loopback. In the AWS deployment, public jury traffic uses HTTPS on 443 for CoffeeOps/Grafana and 8443 for the Basic-authenticated Sentinel interface; port 80 supports ACME validation and HTTPS redirection. SSH is restricted to the administrator's `/32` address. All five CoffeeOps containers run as non-root, drop Linux capabilities and use `no-new-privileges`; API and web containers additionally have read-only root filesystems. The public demo remains a single-instance challenge environment, not a highly available or production-grade deployment. See [security and limitations](docs/SECURITY.md).
 
 The RCA engine is deterministic and explains suspected causes; it is not an AI model or a proof of causation. Analysis is operator-triggered, not automatic alerting or remediation. Prometheus and OpenTelemetry are not deployed. The configured Loki retention is seven days; full-duration retention has not been tested. Historical JSONL rotation, recurrent incident grouping and offline frontend reporting remain limitations.
 
@@ -118,4 +142,4 @@ The RCA engine is deterministic and explains suspected causes; it is not an AI m
 - [Explorer Sentinel integration](https://github.com/drghassen/explorer_sentinel/tree/feat/coffeeops-integration) — instrumented fork; tested checkpoint `06e3d32`.
 - [Original Explorer Sentinel](https://github.com/FediDrz/explorer_sentinel) — original main-challenge application by the teammate; the fork preserves its history and attribution.
 
-For the jury: these repositories provide source code and a local deployment path. They do not themselves constitute a public hosted application. Remote demo access and the official submission requirements must be handled separately.
+For the jury: the repositories provide source code and a reproducible local deployment path, while the public EC2 demo provides the remote evaluation environment. The owner-authorized application credentials are published in [the access guide](docs/LOGIN.md) for temporary jury use; AWS IAM, SSH and TLS private credentials are not published.

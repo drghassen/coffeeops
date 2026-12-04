@@ -1,5 +1,7 @@
 ﻿# CoffeeOps - Grafana Validation
 
+> Historical checkpoint: this report records the earlier synthetic Grafana validation. Real Explorer Sentinel integration and the public EC2 deployment were validated later; see [Sentinel validation](sentinel-validation.md) and [AWS deployment](../AWS_DEPLOYMENT.md).
+
 ## Infrastructure
 
 - Grafana OSS: 13.3.2
@@ -51,9 +53,9 @@
 
 - Application events are synthetic.
 - Single-instance deployment.
-- No public HTTPS endpoint.
+- No public HTTPS endpoint existed at this checkpoint.
 - Request ID dashboard filter uses substring matching.
-- Real application integration remains pending.
+- Real application integration was pending at this checkpoint.
 
 ## Conclusion
 

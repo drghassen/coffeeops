@@ -50,3 +50,36 @@ Use the UTC interval covering each test in CoffeeOps Log Explorer, select real/d
 For a real incident, acknowledge it in the console; recreate the CoffeeOps API container without deleting volumes; verify the same incident ID, three events and ACKNOWLEDGED status. Reanalyze the exact same interval and confirm the incident count, unique event count and status remain unchanged. After application recovery, mark RESOLVED and verify through the incident API. All of these checks passed in the recorded environment.
 
 See [Sentinel integration validation](evidence/sentinel-validation.md) for the measured results. Earlier synthetic and Grafana validation documents remain available in `docs/evidence/`.
+
+## AWS EC2 deployment validation
+
+The public EC2 deployment was validated separately from the local controlled-failure tests above. This checkpoint confirms deployment and imported-data behavior; it is not a rerun of T01–T05 on the public instance.
+
+| Check | Recorded result |
+|---|---|
+| Running containers | 10 |
+| Unexpected container restarts at initial validation | 0 |
+| OOM-killed containers at initial validation | 0 |
+| CoffeeOps readiness | HTTP 200 |
+| Loki readiness | HTTP 200 |
+| Grafana database | OK |
+| Sentinel API health | OK |
+| MQTT connectivity | `true` |
+| Web-to-API authenticated communication | PASS |
+| CoffeeOps/Grafana public HTTPS connectivity | PASS |
+| External TLS certificate verification | PASS |
+| CoffeeOps operator-token authentication | PASS |
+| Grafana administrator authentication | PASS |
+| Sentinel HTTP Basic Authentication | PASS |
+| Imported real events | 20 |
+| Events ingested into Loki | 20 |
+| Reconstructed incidents | 16 |
+| Affected producer services | 2 |
+| Multi-service incidents | 1 |
+| HIGH severity incidents | 13 |
+| MEDIUM severity incidents | 3 |
+| Synthetic events in imported dataset | 0 |
+
+The public HTTPS checks were performed from an external Windows workstation with certificate verification enabled. CoffeeOps operator-token authentication, Grafana administrator authentication and Sentinel HTTP Basic Authentication passed with the documented AWS credentials; Sentinel returned HTTP 401 for unauthenticated and invalid credentials. An exhaustive interactive browser walkthrough was not run during the final release pass. The historical JSONL evidence was imported into Loki, while CoffeeOps used a fresh SQLite database. Incident lifecycle state was therefore not migrated: all 16 reconstructed incidents started as `OPEN`, even though local evidence includes a previously resolved incident.
+
+These are point-in-time deployment results. No production load, long-duration availability, failover, backup/restore or certificate renewal success is inferred. The Certbot renewal dry-run and final host-side inspection remain unexecuted because the available SSH key requires an interactive passphrase. See [AWS deployment](AWS_DEPLOYMENT.md) for topology, operational verification and remaining work.

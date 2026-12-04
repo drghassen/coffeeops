@@ -1,5 +1,7 @@
 ﻿# CoffeeOps - End-to-End Logging Validation
 
+> Historical checkpoint: this report records the earlier synthetic logging validation. Real Explorer Sentinel integration and the public EC2 deployment were validated later; see [Sentinel validation](sentinel-validation.md) and [AWS deployment](../AWS_DEPLOYMENT.md).
+
 ## Test Date
 
 2026-12-04 (UTC+01:00)
@@ -75,7 +77,7 @@ Request ID:
 - The recovery polling duration is not an RTO.
 - Crash recovery and exactly-once delivery are not proven.
 - Seven-day Loki retention is configured but not tested.
-- Real application integration remains pending.
+- Real application integration was pending at this checkpoint.
 
 ## Conclusion
 

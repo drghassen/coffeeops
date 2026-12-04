@@ -1,6 +1,12 @@
 # Jury demonstration — real MQTT incident
 
-Target: demonstrate historical error recording and cross-service diagnostics on the main-challenge application. Use a local isolated demo or an approved secured remote session. Keep both browser tabs open and the operator token private. A fresh deployment has no historical incidents until test events are generated and analyzed.
+Target: demonstrate historical error recording and cross-service diagnostics on the main-challenge application. Use a local isolated demo or the public jury environment. Keep the required browser tabs open. Only the owner-authorized temporary application credentials in `docs/LOGIN.md` may be shared; never expose AWS IAM, SSH or TLS private credentials. A fresh deployment has no historical incidents until test events are generated and analyzed.
+
+For the public jury walkthrough, use [CoffeeOps](https://108.130.15.69/), [Grafana](https://108.130.15.69/grafana/), [Explorer Sentinel](https://108.130.15.69:8443/) and the [published jury authentication guide](LOGIN.md). The EC2 dataset contains 20 imported real events and 16 reconstructed incidents. Because the AWS SQLite database was created fresh, all reconstructed incidents initially show `OPEN`; local lifecycle statuses were not migrated. Do not run the controlled outage below against the public instance without explicit operator coordination.
+
+![Real MQTT failure investigation from trigger through resolution.](diagrams/03-real-mqtt-failure-investigation.png)
+
+*Figure 1 — Validated three-event request chain, historical collection, deterministic diagnosis and manual recovery. [Open the editable SVG](diagrams/03-real-mqtt-failure-investigation.svg). The 14.768 ms value is the observed event span, not detection or recovery latency.*
 
 ## 1. Healthy baseline
 
@@ -60,9 +66,25 @@ $logs.logs | Format-Table timestamp, service, error_code, request_id -AutoSize
 
 Never print `$headers` or record the token in a video.
 
+![CoffeeOps Historical Log Explorer after the wider query.](evidence/screenshots/12-coffeeops-log-explorer.png)
+
+*Figure 2 — Later wider query: 24 records received and accepted, 20 matching real events, zero rejected and 18 snapshots processed across all scopes.*
+
+![Structured PostgreSQL failure records in CoffeeOps.](evidence/screenshots/13-coffeeops-structured-logs.png)
+
+*Figure 3 — Historical records expose UTC time, producing service, error code, sanitized diagnostic message and dependency.*
+
 ## 4. Close the incident
 
 Select ACKNOWLEDGED in the incident detail status menu. Once recovery is confirmed, select RESOLVED. Show the runbook and the updated dashboard. Explain that status updates persist in SQLite and that replay of the same exact event set does not duplicate the incident. These properties were tested by recreating the API container during the competition.
+
+![RB-005 investigation, remediation and recovery guidance.](evidence/screenshots/11-coffeeops-runbook.png)
+
+*Figure 4 — The selected runbook guides the operator; it does not execute remediation.*
+
+![Resolved correlated MQTT incident after the wider analysis.](evidence/screenshots/14-coffeeops-resolved.png)
+
+*Figure 5 — Later checkpoint: 16 matching real snapshots among 18 loaded snapshots, with the correlated MQTT incident still resolved.*
 
 ## 5. Suggested narration
 
